@@ -44,7 +44,6 @@ Built using React.js and Vite for the frontend, Node.js and Express.js for the b
 - Socket.IO
 - Redis
 - JWT Authentication
-- Razorpay
 - Cloudinary
 - Nodemailer
 
