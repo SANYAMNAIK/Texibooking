@@ -1,0 +1,44 @@
+import express from "express";
+import { adminLogin, adminMe, dashboardSummary, listUsers, listBlockedUsers, deleteUserByAdmin, listDrivers, listBlockedDrivers, deleteDriverByAdmin, listRides, listPayments, listAuditLogs, updateAdminProfile, adminCancelRide, adminReassignRide, listLiveRides, getPricingConfigs, upsertPricingConfig, deletePricingConfig, getCommissionSettings, setCommissionSettings, adminForceCompleteRide, setUserStatus, setDriverStatus, getSurgeSettings, updateSurgeSettings, listReviews, resolveReview, listSupportTickets, updateSupportTicketStatus, sendAdminNotification, adminBatchPayout, adminRefund } from "../controller/admincontroller.js";
+import { authMiddleware } from "../utils/authMiddleware.js";
+import { createRateLimit } from "../middleware/rateLimit.js";
+
+const router = express.Router();
+const authRateLimit = createRateLimit({ windowMs: 15 * 60 * 1000, max: 12, message: "Too many auth attempts. Try again later." });
+
+router.post("/login", authRateLimit, adminLogin);
+router.get("/me", authMiddleware, adminMe);
+router.patch("/me", authMiddleware, updateAdminProfile);
+router.get("/dashboard/summary", authMiddleware, dashboardSummary);
+router.get("/users", authMiddleware, listUsers);
+router.get("/users/blocked", authMiddleware, listBlockedUsers);
+router.delete("/users/:userId", authMiddleware, deleteUserByAdmin);
+router.get("/drivers", authMiddleware, listDrivers);
+router.get("/drivers/blocked", authMiddleware, listBlockedDrivers);
+router.delete("/drivers/:driverId", authMiddleware, deleteDriverByAdmin);
+router.get("/rides", authMiddleware, listRides);
+router.get("/payments", authMiddleware, listPayments);
+router.get("/audit-logs", authMiddleware, listAuditLogs);
+router.get("/rides/live", authMiddleware, listLiveRides);
+router.post("/rides/:bookingId/cancel", authMiddleware, adminCancelRide);
+router.post("/rides/:bookingId/reassign", authMiddleware, adminReassignRide);
+router.post("/rides/:bookingId/force-complete", authMiddleware, adminForceCompleteRide);
+router.post("/users/:userId/status", authMiddleware, setUserStatus);
+router.post("/drivers/:driverId/status", authMiddleware, setDriverStatus);
+router.get("/pricing", authMiddleware, getPricingConfigs);
+router.post("/pricing", authMiddleware, upsertPricingConfig);
+router.put("/pricing/:id", authMiddleware, upsertPricingConfig);
+router.delete("/pricing/:id", authMiddleware, deletePricingConfig);
+router.get("/commission", authMiddleware, getCommissionSettings);
+router.post("/commission", authMiddleware, setCommissionSettings);
+router.get("/settings/surge", authMiddleware, getSurgeSettings);
+router.post("/settings/surge", authMiddleware, updateSurgeSettings);
+router.get("/reviews", authMiddleware, listReviews);
+router.post("/reviews/:bookingId/resolve", authMiddleware, resolveReview);
+router.get("/support/tickets", authMiddleware, listSupportTickets);
+router.post("/support/tickets/:ticketId", authMiddleware, updateSupportTicketStatus);
+router.post("/notifications/send", authMiddleware, sendAdminNotification);
+router.post("/payouts/batch", authMiddleware, adminBatchPayout);
+router.post("/refund", authMiddleware, adminRefund);
+
+export default router;

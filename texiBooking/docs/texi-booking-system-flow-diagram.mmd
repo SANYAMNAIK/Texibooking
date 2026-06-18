@@ -1,0 +1,30 @@
+﻿flowchart LR
+    U[User / Vendor / Admin] --> FE[React Frontend\ntexiBooking]
+    FE -->|HTTP/HTTPS| API[Express Backend API\nBackend/app.js]
+
+    subgraph Backend Services
+      API --> AUTH[Auth Middleware\nJWT + Role Guards]
+      API --> CTRL[Controllers\nUser Vendor Admin Contact Chatbot]
+      CTRL --> MOD[Data Modules\nregister vendormodule vehicle pricing]
+      CTRL --> UTIL[Utils\nlogger metrics otpGuard razorpay socket]
+    end
+
+    MOD --> DB[(MongoDB Database)]
+    CTRL --> CLOUD[Cloudinary\nDocument/Image Uploads]
+    CTRL --> PAY[Razorpay\nPayment Gateway]
+    CTRL --> MAIL[Email/OTP Service]
+
+    API --> WS[Socket Events\nRide updates notifications]
+    WS --> FE
+
+    DB --> AUDIT[Admin Audit / Reports]
+    AUDIT --> FE
+    FE -->|Protected Routes| AUTH
+
+    classDef ext fill:#fef3c7,stroke:#b45309,color:#111827;
+    classDef core fill:#dbeafe,stroke:#1d4ed8,color:#0f172a;
+    classDef data fill:#dcfce7,stroke:#15803d,color:#052e16;
+
+    class U,FE,API,AUTH,CTRL,MOD,UTIL,WS,AUDIT core;
+    class DB data;
+    class CLOUD,PAY,MAIL ext;

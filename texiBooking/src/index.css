@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+	--bg: #f6f5f1;
+	--surface: #ffffff;
+	--surface-muted: #eef2f7;
+	--text: #101317;
+	--text-muted: #5d6470;
+	--brand: #1f3f80;
+	--brand-strong: #173062;
+	--accent: #a3e635;
+	--accent-strong: #8ed126;
+	--danger: #cf3838;
+	--line: #d6dde8;
+	--radius-sm: 8px;
+	--radius-md: 14px;
+	--radius-lg: 22px;
+	--shadow-soft: 0 12px 30px rgba(23, 36, 66, 0.1);
+	--shadow-elevated: 0 18px 48px rgba(22, 34, 59, 0.18);
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html,
+body,
+#root {
+	min-height: 100%;
+}
+
+body {
+	font-family: 'Manrope', sans-serif;
+	color: var(--text);
+	background:
+		radial-gradient(circle at 12% 0%, rgba(163, 230, 53, 0.17), transparent 36%),
+		radial-gradient(circle at 85% 18%, rgba(31, 63, 128, 0.1), transparent 45%),
+		var(--bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: 'Space Grotesk', sans-serif;
+	letter-spacing: 0.01em;
+}
+
+a {
+	color: inherit;
+}

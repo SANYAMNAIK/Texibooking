@@ -1,0 +1,164 @@
+﻿classDiagram
+direction LR
+
+class User {
+  +String id
+  +String name
+  +String email
+  +String phone
+  +String passwordHash
+  +String role
+  +Date createdAt
+  +register()
+  +login()
+  +bookRide()
+  +viewRideHistory()
+}
+
+class Vendor {
+  +String id
+  +String businessName
+  +String ownerName
+  +String phone
+  +String email
+  +String status
+  +Boolean isAvailable
+  +approveKyc()
+  +setAvailability()
+  +acceptRide()
+  +completeRide()
+}
+
+class Vehicle {
+  +String id
+  +String vendorId
+  +String type
+  +String numberPlate
+  +Integer capacity
+  +String color
+  +String status
+  +assignToVendor()
+  +markActive()
+}
+
+class Booking {
+  +String id
+  +String userId
+  +String pickupLocation
+  +String dropLocation
+  +Date pickupTime
+  +String rideType
+  +Double estimatedFare
+  +String status
+  +create()
+  +cancel()
+  +confirm()
+}
+
+class Ride {
+  +String id
+  +String bookingId
+  +String userId
+  +String vendorId
+  +String vehicleId
+  +Date startTime
+  +Date endTime
+  +Double distanceKm
+  +Double finalFare
+  +String status
+  +startRide()
+  +endRide()
+  +updateStatus()
+}
+
+class Payment {
+  +String id
+  +String rideId
+  +String method
+  +String provider
+  +String transactionRef
+  +Double amount
+  +String status
+  +initiate()
+  +verify()
+  +refund()
+}
+
+class Admin {
+  +String id
+  +String email
+  +String passwordHash
+  +String role
+  +manageUsers()
+  +manageVendors()
+  +reviewKyc()
+  +auditLogs()
+}
+
+class VendorDocument {
+  +String id
+  +String vendorId
+  +String docType
+  +String fileUrl
+  +String verificationStatus
+  +upload()
+  +verify()
+  +reject()
+}
+
+class PricingRule {
+  +String id
+  +String vehicleType
+  +Double baseFare
+  +Double perKmRate
+  +Double surgeMultiplier
+  +Date effectiveFrom
+  +calculateFare()
+}
+
+class ContactMessage {
+  +String id
+  +String name
+  +String email
+  +String message
+  +String status
+  +submit()
+  +resolve()
+}
+
+class Notification {
+  +String id
+  +String recipientId
+  +String recipientType
+  +String title
+  +String body
+  +Boolean isRead
+  +Date createdAt
+  +send()
+  +markRead()
+}
+
+class AuthSession {
+  +String id
+  +String userId
+  +String refreshToken
+  +Date expiresAt
+  +createSession()
+  +revokeSession()
+}
+
+User "1" --> "0..*" Booking : creates
+User "1" --> "0..*" Ride : takes
+Vendor "1" --> "0..*" Vehicle : owns
+Vendor "1" --> "0..*" Ride : serves
+Vendor "1" --> "0..*" VendorDocument : uploads
+Booking "1" --> "0..1" Ride : becomes
+Ride "1" --> "1" Vehicle : uses
+Ride "1" --> "0..1" Payment : paid by
+PricingRule "1" --> "0..*" Booking : prices
+Admin "1" --> "0..*" Vendor : approves
+Admin "1" --> "0..*" User : manages
+User "1" --> "0..*" ContactMessage : sends
+User "1" --> "0..*" Notification : receives
+Vendor "1" --> "0..*" Notification : receives
+User "1" --> "0..*" AuthSession : authenticates

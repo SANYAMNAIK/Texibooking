@@ -1,0 +1,43 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon app.js",
+    "start": "node app.js",
+    "start:prod": "node app.js",
+    "seed:admin": "node scripts/seedAdmin.js",
+    "seed:vendor": "node scripts/seedTestVendor.js",
+    "test:setup": "node scripts/testSetup.js",
+    "smoke:core": "node --env-file=.env scripts/smokeCoreFlow.mjs",
+    "smoke:health": "node scripts/loadSmoke.js",
+    "smoke:load": "node --env-file=.env scripts/loadSmoke.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "apple-signin-auth": "^2.0.0",
+    "bcrypt": "^6.0.0",
+    "cloudinary": "^2.8.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "google-auth-library": "^10.6.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.3.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^8.0.3",
+    "pdfkit": "^0.15.2",
+    "razorpay": "^2.9.5",
+    "redis": "^4.7.1",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

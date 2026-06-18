@@ -1,0 +1,37 @@
+﻿flowchart TD
+A([Start]) --> B[User opens app]
+B --> C{Logged in?}
+C -- No --> D[Register or Login]
+D --> E{Auth success?}
+E -- No --> D
+E -- Yes --> F[Enter pickup and drop locations]
+C -- Yes --> F
+F --> G[Select ride type]
+G --> H[System estimates fare]
+H --> I[User confirms booking]
+I --> J[Create booking request]
+J --> K{Driver available?}
+K -- No --> L[Notify user: No driver found]
+L --> M{Retry booking?}
+M -- Yes --> J
+M -- No --> Z([End])
+K -- Yes --> N[Assign vendor and vehicle]
+N --> O[Notify user and vendor]
+O --> P[Vendor accepts ride]
+P --> Q[Vendor reaches pickup]
+Q --> R[Ride starts]
+R --> S[Track trip status]
+S --> T[Ride ends at destination]
+T --> U[Calculate final fare]
+U --> V{Payment method}
+V --> V1[Online payment]
+V --> V2[Cash payment]
+V1 --> W{Payment success?}
+W -- No --> X[Mark payment pending / retry]
+X --> W
+W -- Yes --> Y[Generate receipt]
+V2 --> Y
+Y --> AA[Update ride history]
+AA --> AB[Send notifications]
+AB --> AC[User rates ride]
+AC --> Z([End])

@@ -1,0 +1,4 @@
+{
+  "executablePath": "C:/Users/naiks/.cache/puppeteer/chrome-headless-shell/win64-146.0.7680.153/chrome-headless-shell-win64/chrome-headless-shell.exe",
+  "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+}

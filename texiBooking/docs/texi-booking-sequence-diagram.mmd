@@ -1,0 +1,69 @@
+﻿sequenceDiagram
+    autonumber
+    actor U as User
+    participant FE as Frontend (React)
+    participant API as Backend API (Express)
+    participant AUTH as Auth Middleware
+    participant BOOK as Booking Controller
+    participant VEND as Vendor Controller
+    participant DB as MongoDB
+    participant PAY as Razorpay
+    participant WS as Socket Server
+
+    U->>FE: Login/Register
+    FE->>API: POST /auth/login
+    API->>AUTH: Validate credentials
+    AUTH->>DB: Fetch user
+    DB-->>AUTH: User record
+    AUTH-->>API: JWT issued
+    API-->>FE: Auth success + token
+
+    U->>FE: Enter pickup/drop + request ride
+    FE->>API: POST /bookings
+    API->>AUTH: Verify JWT
+    AUTH-->>API: Authorized user
+    API->>BOOK: Create booking
+    BOOK->>DB: Save booking(status=pending)
+    DB-->>BOOK: Booking created
+
+    BOOK->>VEND: Find available vendor/driver
+    VEND->>DB: Query online vendors + vehicles
+    DB-->>VEND: Available vendor list
+    VEND-->>BOOK: Assigned vendor + vehicle
+
+    BOOK->>DB: Update booking(status=assigned)
+    BOOK->>WS: Emit bookingAssigned
+    WS-->>FE: Real-time assignment update
+    BOOK-->>API: Booking details
+    API-->>FE: Booking confirmed
+
+    VEND->>API: PATCH /rides/:id/accept
+    API->>DB: Update ride(status=accepted)
+    API->>WS: Emit rideAccepted
+    WS-->>FE: Driver accepted notification
+
+    VEND->>API: PATCH /rides/:id/start
+    API->>DB: Update ride(status=ongoing,startTime)
+    API->>WS: Emit rideStarted
+    WS-->>FE: Ride started
+
+    VEND->>API: PATCH /rides/:id/end
+    API->>BOOK: Calculate final fare
+    BOOK->>DB: Update ride(status=completed,fare)
+    DB-->>BOOK: Ride updated
+
+    FE->>API: POST /payments/create-order
+    API->>PAY: Create Razorpay order
+    PAY-->>API: orderId
+    API-->>FE: orderId + amount
+
+    U->>PAY: Complete payment
+    PAY-->>FE: payment_id + signature
+    FE->>API: POST /payments/verify
+    API->>PAY: Verify signature
+    PAY-->>API: Verification success
+    API->>DB: Save payment(status=paid)
+    API->>WS: Emit paymentSuccess + tripCompleted
+    WS-->>FE: Payment success + receipt ready
+
+    FE-->>U: Show invoice and ride history
